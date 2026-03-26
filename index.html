@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Portfolio of Vivian Nampayio — Food Science student at JKUAT">
+  <title>Vivian Nampayio | Portfolio</title>
+  
+  <style>
+    /* --- CSS VARIABLES --- */
+    :root {
+      --clr-primary: #1A3C6E; /* Professional Blue Header */
+      --clr-accent: #065F46;  /* Deep Green Accent */
+      --clr-light: #F0F4FC;
+      --clr-white: #ffffff;
+      --clr-text: #333;
+      --shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    
+    body { 
+      font-family: 'Segoe UI', system-ui, sans-serif; 
+      line-height: 1.6; 
+      color: var(--clr-text); 
+      background: #f9f9f9;
+    }
+
+    .container { max-width: 1100px; margin: auto; padding: 0 2rem; }
+
+    /* --- HEADER & NAVIGATION --- */
+    header {
+      background: var(--clr-primary); 
+      color: white;
+      padding: 1.2rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 4px solid var(--clr-accent);
+      box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    }
+
+    header .container { display: flex; justify-content: space-between; align-items: center; }
+    
+    .logo { 
+      font-size: 1.5rem; 
+      font-weight: bold; 
+      text-decoration: none; 
+      color: white; 
+      letter-spacing: 0.5px;
+      cursor: pointer;
+    }
+    
+    nav ul { display: flex; list-style: none; gap: 1.5rem; }
+    
+    nav a { 
+      color: white; 
+      text-decoration: none; 
+      font-weight: 500; 
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    nav a:hover { color: var(--clr-accent); filter: brightness(1.5); }
+
+    /* --- PAGE LOGIC --- */
+    .page { display: none; padding: 4rem 0; animation: fadeIn 0.5s ease; }
+    .page.active { display: block; }
+
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+    /* --- HERO SECTION --- */
+    .hero { text-align: center; padding: 6rem 1rem; background: white; }
+    .hero h1 { font-size: 3.5rem; margin-bottom: 1rem; color: var(--clr-primary); }
+    .accent { color: var(--clr-accent); }
+    .tagline { font-size: 1.25rem; margin-bottom: 2rem; color: #666; font-weight: 500; }
+
+    /* --- BUTTONS --- */
+    .btn {
+      display: inline-block;
+      padding: 0.8rem 2.2rem;
+      background: var(--clr-accent);
+      color: white;
+      text-decoration: none;
+      border-radius: 5px;
+      font-weight: 600;
+      transition: all 0.2s;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-outline { 
+      background: transparent; 
+      border: 2px solid var(--clr-accent); 
+      color: var(--clr-accent); 
+      margin-left: 10px; 
+    }
+    .btn:hover { transform: translateY(-2px); box-shadow: 0 4px 8px rgba(0,0,0,0.2); }
+
+    /* --- CARDS & GRID --- */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; margin-top: 2rem; }
+    .card { 
+      background: white; 
+      padding: 2rem; 
+      border-radius: 10px; 
+      box-shadow: var(--shadow); 
+      border-top: 5px solid var(--clr-primary); 
+      transition: transform 0.3s;
+    }
+    .card:hover { transform: translateY(-5px); }
+    
+    /* --- ABOUT SECTION --- */
+    .about-grid { display: grid; grid-template-columns: 1fr 2fr; gap: 3rem; align-items: start; }
+    
+    .profile-img { 
+      width: 100%; 
+      border-radius: 15px; 
+      box-shadow: var(--shadow); 
+      background: #eee;
+      aspect-ratio: 3/4;
+      object-fit: cover;
+      display: block;
+    }
+    
+    /* --- TABLES --- */
+    table { width: 100%; border-collapse: collapse; margin-top: 1rem; background: white; }
+    th, td { text-align: left; padding: 12px; border-bottom: 1px solid #ddd; }
+    th { background: var(--clr-light); color: var(--clr-primary); }
+
+    /* --- CONTACT FORM --- */
+    .contact-form { background: white; padding: 2.5rem; border-radius: 10px; box-shadow: var(--shadow); max-width: 600px; margin: auto; }
+    .form-group { margin-bottom: 1.5rem; }
+    .form-group label { display: block; margin-bottom: 0.5rem; font-weight: bold; }
+    .form-group input, .form-group textarea { 
+      width: 100%; padding: 0.8rem; border: 1px solid #ccc; border-radius: 5px; font-size: 1rem;
+    }
+
+    footer { background: #222; color: white; text-align: center; padding: 2.5rem 0; margin-top: 4rem; }
+
+    /* --- ARTICLE STYLES --- */
+    .article-body { max-width: 850px; margin: auto; line-height: 1.8; }
+    .highlight-box { background: var(--clr-light); padding: 1.5rem; border-left: 5px solid var(--clr-accent); margin: 2rem 0; border-radius: 0 8px 8px 0; }
+    pre { background: #222; color: #fff; padding: 1rem; border-radius: 8px; overflow-x: auto; margin: 1rem 0; }
+    
+    /* Responsive Adjustments */
+    @media (max-width: 768px) {
+      .about-grid { grid-template-columns: 1fr; text-align: center; }
+      .profile-img { max-width: 300px; margin: 0 auto; }
+      .hero h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="container">
+      <a onclick="showPage('home')" class="logo">Vivian Nampayio</a>
+      <nav>
+        <ul>
+          <li><a onclick="showPage('home')">Home</a></li>
+          <li><a onclick="showPage('about')">About</a></li>
+          <li><a onclick="showPage('projects')">Projects</a></li>
+          <li><a onclick="showPage('contact')">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    
+    <section id="home" class="page active">
+      <div class="hero container">
+        <h1>Hi, I'm <span class="accent">Vivian Nampayio</span></h1>
+        <p class="tagline">Food Science Student · AFS 2215 · JKUAT</p>
+        <p>Expertise in food safety systems, nutritional analysis, and sustainable agricultural technology.</p>
+        <div style="margin-top: 2.5rem;">
+          <button onclick="showPage('projects')" class="btn">View My Projects</button>
+          <button onclick="showPage('contact')" class="btn btn-outline">Get In Touch</button>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="page">
+      <div class="container about-grid">
+        <aside>
+          <img src="images/1.jpeg" alt="Vivian Nampayio" class="profile-img">
+          <h3 style="margin-top:1.5rem; color:var(--clr-primary);">Vivian Nampayio</h3>
+          <p>Food Science Student, Year 2</p>
+        </aside>
+        
+        <div>
+          <h2>About Me</h2>
+          <p>I am a dedicated Food Science student at Jomo Kenyatta University of Agriculture and Technology. My focus is on ensuring food security through innovative processing techniques and rigorous quality control standards.</p>
+          
+          <h3 style="margin-top:2rem; color:var(--clr-primary);">Technical Skills</h3>
+          <ul style="margin-left: 1.5rem; columns: 2;">
+            <li>HACCP & GMP Standards</li>
+            <li>Food Microbiology</li>
+            <li>Cisco Networking</li>
+            <li>HTML5 / CSS3</li>
+            <li>Nutritional Labeling</li>
+            <li>Product Development</li>
+          </ul>
+
+          <h3 style="margin-top:2rem; color:var(--clr-primary);">Education</h3>
+          <table>
+            <thead>
+              <tr><th>Qualification</th><th>Institution</th><th>Year</th></tr>
+            </thead>
+            <tbody>
+              <tr><td>BSc Food Science</td><td>JKUAT</td><td>2023–Present</td></tr>
+              <tr><td>KCSE</td><td>Sekenani Girls High School</td><td>2022</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="page">
+      <div class="container">
+        <h2 style="text-align:center; margin-bottom:1rem;">Featured Projects</h2>
+        <div class="grid">
+          <div class="card">
+            <h3>Food Quality Control</h3>
+            <p>Smart monitoring system using IoT and Blockchain to track food safety from farm to table.</p>
+            <button onclick="showPage('proj-food')" class="btn" style="margin-top:1.5rem; width:100%;">Read Case Study</button>
+          </div>
+          <div class="card">
+            <h3>Campus Network Design</h3>
+            <p>Logical network architecture using VLANs and ACLs for a secure university environment.</p>
+            <button onclick="showPage('proj-net')" class="btn" style="margin-top:1.5rem; width:100%;">View Technical Details</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="proj-food" class="page">
+      <div class="container article-body">
+        <button onclick="showPage('projects')" style="border:none; background:none; color:var(--clr-primary); cursor:pointer; font-weight:bold; margin-bottom:1rem;">← Back to Projects</button>
+        <h1>Smart Food Quality Control System</h1>
+        <div class="highlight-box">
+          Preventive approach focusing on IoT sensors and AI-driven shelf-life forecasting.
+        </div>
+        <p>Effective systems build on frameworks like HACCP (Hazard Analysis and Critical Control Points). By using Arduino sensors to monitor temperature and pH, we can automate compliance for ISO 22000 standards.</p>
+      </div>
+    </section>
+
+    <section id="proj-net" class="page">
+      <div class="container article-body">
+        <button onclick="showPage('projects')" style="border:none; background:none; color:var(--clr-primary); cursor:pointer; font-weight:bold; margin-bottom:1rem;">← Back to Projects</button>
+        <h1>Campus Network Design</h1>
+        <div class="highlight-box">
+          <strong>VLAN Segmentation:</strong> Isolating Student, Faculty, and Admin traffic for better security.
+        </div>
+        <h3>Configuration Sample:</h3>
+        <pre>
+! --- VLAN Setup ---
+vlan 10
+ name Administration
+vlan 20
+ name Faculty_Staff
+vlan 30
+ name Student_Access</pre>
+      </div>
+    </section>
+
+    <section id="contact" class="page">
+      <div class="container">
+        <h2 style="text-align:center; margin-bottom:2rem;">Let's Connect</h2>
+        <form class="contact-form" onsubmit="event.preventDefault(); alert('Thank you, Vivian has received your message!');">
+          <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" placeholder="Vivian Nampayio" required>
+          </div>
+          <div class="form-group">
+            <label>Email Address</label>
+            <input type="email" placeholder="vivian@example.com" required>
+          </div>
+          <div class="form-group">
+            <label>Your Message</label>
+            <textarea rows="5" placeholder="I'm interested in collaborating on..." required></textarea>
+          </div>
+          <button type="submit" class="btn" style="width:100%;">Send Message</button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; <span id="year"></span> Vivian Nampayio — AFS 2215, Dept. of Food Science, JKUAT</p>
+    </div>
+  </footer>
+
+  <script>
+    function showPage(pageId) {
+      const pages = document.querySelectorAll('.page');
+      pages.forEach(page => page.classList.remove('active'));
+      
+      const targetPage = document.getElementById(pageId);
+      if(targetPage) {
+        targetPage.classList.add('active');
+        window.scrollTo(0,0);
+      }
+    }
+    // Set current year automatically
+    document.getElementById('year').textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
